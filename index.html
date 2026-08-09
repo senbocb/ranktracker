@@ -29,6 +29,41 @@
       --border2: #21262d;
       --radius: 8px;
       --radius-lg: 12px;
+      --cs-color: #a3a3a3;
+      --cs-bg: rgba(163,163,163,0.1);
+      --cs-border: rgba(163,163,163,0.2);
+      --cs-dim: rgba(163,163,163,0.06);
+      --cs-dim-border: rgba(163,163,163,0.12);
+      --ow-dmg: #f59e0b;
+      --ow-dmg-bg: rgba(245,158,11,0.12);
+      --ow-dmg-border: rgba(245,158,11,0.25);
+      --ow-dmg-dim: rgba(245,158,11,0.06);
+      --ow-dmg-dim-border: rgba(245,158,11,0.15);
+      --ow-tank: #3b82f6;
+      --ow-tank-bg: rgba(59,130,246,0.12);
+      --ow-tank-border: rgba(59,130,246,0.25);
+      --ow-tank-dim: rgba(59,130,246,0.06);
+      --ow-tank-dim-border: rgba(59,130,246,0.15);
+      --osu-color: #ff4444;
+      --osu-bg: rgba(255,68,68,0.12);
+      --osu-border: rgba(255,68,68,0.25);
+      --osu-dim: rgba(255,68,68,0.06);
+      --osu-dim-border: rgba(255,68,68,0.15);
+      --val-color: #94a3b8;
+      --val-bg: rgba(148,163,184,0.1);
+      --val-border: rgba(148,163,184,0.2);
+      --val-dim: rgba(148,163,184,0.06);
+      --val-dim-border: rgba(148,163,184,0.12);
+      --kovaaks-color: #22c55e;
+      --kovaaks-bg: rgba(34,197,94,0.12);
+      --kovaaks-border: rgba(34,197,94,0.25);
+      --kovaaks-dim: rgba(34,197,94,0.06);
+      --kovaaks-dim-border: rgba(34,197,94,0.1);
+      --aimlabs-color: #06b6d4;
+      --aimlabs-bg: rgba(6,182,212,0.12);
+      --aimlabs-border: rgba(6,182,212,0.25);
+      --aimlabs-dim: rgba(6,182,212,0.06);
+      --aimlabs-dim-border: rgba(6,182,212,0.1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -178,6 +213,31 @@
       flex: 1;
       padding-bottom: 8px;
     }
+
+    .profile-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .profile-tagline {
+      font-size: 14px;
+      color: var(--text2);
+      margin-top: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ─── FOCUS VISIBLE ─── */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    a:focus-visible { outline-offset: 2px; }
 
     /* ─── MAIN LAYOUT ─── */
     .main-wrap {
@@ -506,6 +566,13 @@
       height: 100%;
     }
 
+    .rank-game-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+
     .rank-game-left {
       display: flex;
       align-items: center;
@@ -644,14 +711,18 @@
     footer .footer-links a:hover { color: var(--accent); }
 
     /* ─── ENTRANCE ANIMATIONS ─── */
-    .card, .rank-section {
+    .sidebar .card,
+    .content .card {
       animation: fadeUp 0.5s ease both;
     }
 
-    .card:nth-child(1) { animation-delay: 0.05s; }
-    .card:nth-child(2) { animation-delay: 0.1s; }
-    .card:nth-child(3) { animation-delay: 0.15s; }
-    .card:nth-child(4) { animation-delay: 0.2s; }
+    .sidebar .card:nth-child(1) { animation-delay: 0.05s; }
+    .sidebar .card:nth-child(2) { animation-delay: 0.1s; }
+    .sidebar .card:nth-child(3) { animation-delay: 0.15s; }
+    .sidebar .card:nth-child(4) { animation-delay: 0.2s; }
+    .content .card:nth-child(1) { animation-delay: 0.1s; }
+    .content .card:nth-child(2) { animation-delay: 0.2s; }
+    .content .card:nth-child(3) { animation-delay: 0.3s; }
 
     @keyframes fadeUp {
       from {
@@ -661,6 +732,16 @@
       to {
         opacity: 1;
         transform: translateY(0);
+      }
+    }
+
+    /* ─── REDUCED MOTION ─── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
 
@@ -674,25 +755,35 @@
       }
       .profile-avatar { width: 96px; height: 96px; }
       .profile-name { font-size: 26px; }
-      .about-quick { grid-template-columns: 1fr; }
-      .rank-sub-row { grid-template-columns: 1fr 1fr; padding-left: 18px; }
-      .topbar-status { display: none; }
+      .rank-row { flex-wrap: wrap; }
+      .rank-right { gap: 8px; }
+      .track-links { padding-left: 0; flex-wrap: wrap; }
     }
 
     @media (max-width: 600px) {
-      .topbar { padding: 0 16px; }
-      .main-wrap { padding: 16px; }
+      .topbar { padding: 0 16px; gap: 16px; }
+      .topbar-brand { font-size: 11px; letter-spacing: 2px; }
+      .topbar-links { gap: 2px; }
+      .topbar-links a { padding: 4px 8px; font-size: 11px; }
+      .main-wrap { padding: 16px; gap: 12px; }
       .profile-banner { height: 140px; }
       .profile-header-inner { padding: 0 16px; }
       .profile-name { font-size: 22px; }
-      .rank-sub-row { grid-template-columns: 1fr; gap: 4px; }
+      .profile-tagline { font-size: 12px; }
+      .rank-row { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 0; }
+      .rank-right { width: 100%; }
+      .rank-current, .rank-peak { font-size: 10px; }
+      .event-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .event-date { width: 100%; display: flex; gap: 8px; align-items: center; padding: 8px 12px; }
+      .event-links { flex-wrap: wrap; }
+      footer .footer-links { flex-wrap: wrap; gap: 12px; }
     }
   </style>
 </head>
 <body>
 
   <!-- TOP BAR -->
-  <div class="topbar">
+  <nav class="topbar" aria-label="Main navigation">
     <div class="topbar-brand">Senbo</div>
     <ul class="topbar-links">
       <li><a href="#about">About</a></li>
@@ -700,18 +791,14 @@
       <li><a href="#events">Events</a></li>
       <li><a href="#setup">Setup</a></li>
     </ul>
-
-  </div>
+  </nav>
 
   <!-- PROFILE HEADER -->
   <div class="profile-header">
     <div class="profile-banner"></div>
     <div class="profile-header-inner">
       <div class="profile-avatar">
-        <img src="dogpfp.jpg" alt="Profile" onerror="if(this.src.includes('.jpg')){this.src='dogpfp.png'}else if(this.src.includes('.png')){this.src='dogpfp.jpeg'}else{this.style.display='none';this.nextElementSibling.style.display='flex'}">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:var(--bg3);border-radius:var(--radius);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5" width="48" height="48"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0112 0v1"/></svg>
-        </div>
+        <img src="dogpfp.jpg" alt="Senbo profile picture">
       </div>
       <div class="profile-info">
         <div class="profile-name">Senbo</div>
@@ -756,12 +843,12 @@
       <div class="card">
         <div class="card-header">Connect</div>
         <div class="card-body">
-          <a class="social-link" href="https://www.youtube.com/@senbofps" target="_blank">
+          <a class="social-link" href="https://www.youtube.com/@senbofps" target="_blank" aria-label="YouTube — @senbofps">
             <svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             <span class="social-link-name">YouTube</span>
             <span class="social-link-handle">@senbofps</span>
           </a>
-          <a class="social-link" href="https://www.twitch.tv/senbofps" target="_blank">
+          <a class="social-link" href="https://www.twitch.tv/senbofps" target="_blank" aria-label="Twitch — senbofps">
             <svg viewBox="0 0 24 24" fill="#9146ff"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
             <span class="social-link-name">Twitch</span>
             <span class="social-link-handle">senbofps</span>
@@ -868,13 +955,13 @@
         </div>
         <div class="card-body">
           <p class="about-text">
-            I'm <strong>Senbo</strong> &mdash; a passive, aim-focused player who got into competitive FPS back in <strong>2015</strong> with <strong>Overwatch 1</strong>.
-            Over the years I've grinded across multiple titles, but my biggest flex is my <strong>osu!</strong> rank &mdash; <strong>Top 0.07%</strong> worldwide.
-            I tend to rely on raw mechanics over game sense, and I'm always working on closing that gap.
+            I'm <strong>Senbo</strong> &mdash; an aim-focused FPS player from the US Central region. I started my gaming journey on <strong>Minecraft</strong> before jumping into competitive shooters with <strong>Overwatch 1</strong> in 2015, and I've been grinding ever since.
           </p>
           <p class="about-text" style="margin-top: 12px;">
-            Right now I'm focused on hitting new peaks across my games, building content, and eventually competing on a team.
-            Always down for scrims, team tryouts, or content collabs.
+            Today I compete across <strong>Counter-Strike 2</strong>, <strong>Overwatch 2</strong>, <strong>osu!</strong>, and <strong>Valorant</strong>. My proudest accomplishments include hitting <strong>Masters in OW2</strong> and reaching <strong>4-digit rank in osu! Standard (Top 0.07%)</strong>. I'm also new to content creation on <strong>YouTube</strong> and <strong>Twitch</strong>.
+          </p>
+          <p class="about-text" style="margin-top: 12px;">
+            Outside of gaming, I spend time at the <strong>gym</strong> and working on <strong>IT certifications</strong>. Always down for scrims, team tryouts, or content collabs &mdash; reach out anytime.
           </p>
         </div>
       </div>
@@ -890,8 +977,8 @@
         <div class="rank-game">
           <div class="rank-game-header">
             <div class="rank-game-left">
-              <div class="rank-game-icon" style="background:rgba(240,180,41,0.15);">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f0b429"/><text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="900" fill="#000">CS</text></svg>
+              <div class="rank-game-icon">
+                <img src="icons/icon-cs2.png" alt="CS2">
               </div>
               <div class="rank-game-info">
                 <div class="rank-game-name">Counter-Strike 2</div>
@@ -931,8 +1018,8 @@
             </div>
           </div>
           <div class="track-links">
-            <a href="https://www.faceit.com/en/players/senbo" target="_blank" class="track-link">FACEIT</a>
-            <a href="https://play.esea.net/users/1683892" target="_blank" class="track-link">ESEA</a>
+            <a href="https://www.faceit.com/en/players/senbo" target="_blank" class="track-link" aria-label="FACEIT profile">FACEIT</a>
+            <a href="https://play.esea.net/users/1683892" target="_blank" class="track-link" aria-label="ESEA profile">ESEA</a>
           </div>
         </div>
 
@@ -940,8 +1027,8 @@
         <div class="rank-game">
           <div class="rank-game-header">
             <div class="rank-game-left">
-              <div class="rank-game-icon" style="background:rgba(249,115,22,0.15);">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f97316"/><text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="900" fill="#000">OW</text></svg>
+              <div class="rank-game-icon">
+                <img src="icons/icon-ow2.png" alt="Overwatch 2">
               </div>
               <div class="rank-game-info">
                 <div class="rank-game-name">Overwatch 2</div>
@@ -972,8 +1059,8 @@
         <div class="rank-game">
           <div class="rank-game-header">
             <div class="rank-game-left">
-              <div class="rank-game-icon" style="background:rgba(255,68,68,0.15);">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ff4444"/><text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="8" font-weight="900" fill="#fff">osu</text></svg>
+              <div class="rank-game-icon">
+                <img src="icons/icon-osu.png" alt="osu!">
               </div>
               <div class="rank-game-info">
                 <div class="rank-game-name">osu!</div>
@@ -1013,10 +1100,10 @@
             </div>
           </div>
           <div class="track-links">
-            <a href="https://osu.ppy.sh/users/10407363/osu" target="_blank" class="track-link">Standard</a>
-            <a href="https://osu.ppy.sh/users/10407363/mania" target="_blank" class="track-link">Mania</a>
-            <a href="https://osu.ppy.sh/users/10407363/taiko" target="_blank" class="track-link">Taiko</a>
-            <a href="https://osu.ppy.sh/users/10407363/fruits" target="_blank" class="track-link">CTB</a>
+            <a href="https://osu.ppy.sh/users/10407363/osu" target="_blank" class="track-link" aria-label="osu! Standard profile">Standard</a>
+            <a href="https://osu.ppy.sh/users/10407363/mania" target="_blank" class="track-link" aria-label="osu! Mania profile">Mania</a>
+            <a href="https://osu.ppy.sh/users/10407363/taiko" target="_blank" class="track-link" aria-label="osu! Taiko profile">Taiko</a>
+            <a href="https://osu.ppy.sh/users/10407363/fruits" target="_blank" class="track-link" aria-label="osu! Catch The Beat profile">CTB</a>
           </div>
         </div>
 
@@ -1024,8 +1111,8 @@
         <div class="rank-game">
           <div class="rank-game-header">
             <div class="rank-game-left">
-              <div class="rank-game-icon" style="background:rgba(255,70,85,0.15);">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ff4655"/><text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="8" font-weight="900" fill="#fff">V</text></svg>
+              <div class="rank-game-icon">
+                <img src="icons/icon-valorant.png" alt="Valorant">
               </div>
               <div class="rank-game-info">
                 <div class="rank-game-name">Valorant</div>
@@ -1044,7 +1131,7 @@
             </div>
           </div>
           <div class="track-links">
-            <a href="https://tracker.gg/valorant/profile/riot/senbo%23exe/overview?platform=pc&playlist=competitive&season=9d85c932-4820-c060-09c3-668636d4df1b" target="_blank" class="track-link">tracker.gg</a>
+            <a href="https://tracker.gg/valorant/profile/riot/senbo%23exe/overview?platform=pc&playlist=competitive&season=9d85c932-4820-c060-09c3-668636d4df1b" target="_blank" class="track-link" aria-label="Valorant tracker profile">tracker.gg</a>
           </div>
         </div>
 
@@ -1052,8 +1139,8 @@
         <div class="rank-game">
           <div class="rank-game-header">
             <div class="rank-game-left">
-              <div class="rank-game-icon" style="background:rgba(34,197,94,0.15);">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#22c55e"/><text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="7" font-weight="900" fill="#000">KVK</text></svg>
+              <div class="rank-game-icon">
+                <img src="icons/icon-kovaaks.png" alt="KovaaK's">
               </div>
               <div class="rank-game-info">
                 <div class="rank-game-name">KovaaK's</div>
@@ -1073,26 +1160,26 @@
           </div>
         </div>
 
-        <!-- Aimlabs -->
+        <!-- Aimlab -->
         <div class="rank-game" style="border-bottom:none;">
           <div class="rank-game-header">
             <div class="rank-game-left">
-              <div class="rank-game-icon" style="background:rgba(6,182,212,0.15);">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#06b6d4"/><text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="8" font-weight="900" fill="#000">AL</text></svg>
+              <div class="rank-game-icon">
+                <img src="icons/icon-aimlabs.png" alt="Aimlab">
               </div>
               <div class="rank-game-info">
-                <div class="rank-game-name">Aimlabs</div>
-                <div class="rank-game-meta">Aim Trainer</div>
+                <div class="rank-game-name">Aimlab</div>
+                <div class="rank-game-meta">Benchmarks</div>
               </div>
             </div>
-            <div class="rank-game-badge" style="background:rgba(6,182,212,0.1);color:#06b6d4;border:1px solid rgba(6,182,212,0.2);">coming soon</div>
+            <div class="rank-game-badge" style="background:rgba(6,182,212,0.1);color:#06b6d4;border:1px solid rgba(6,182,212,0.2);">Season 1</div>
           </div>
           <div class="rank-list">
             <div class="rank-row">
-              <span class="rank-left">Stats</span>
+              <span class="rank-left">Benchmarks</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(6,182,212,0.12);color:#06b6d4;border:1px solid rgba(6,182,212,0.25);">&mdash;</span>
-                <span class="rank-peak" style="background:rgba(6,182,212,0.06);color:var(--text4);border:1px solid rgba(6,182,212,0.1);">will update soon</span>
+                <span class="rank-current" style="background:rgba(6,182,212,0.12);color:#06b6d4;border:1px solid rgba(6,182,212,0.25);">Peridot 4</span>
+                <span class="rank-peak" style="background:rgba(6,182,212,0.06);color:var(--text4);border:1px solid rgba(6,182,212,0.1);">Peridot 4</span>
               </div>
             </div>
           </div>
@@ -1116,9 +1203,9 @@
               <div class="event-name">OLT1 <span class="event-place">5th</span></div>
               <div class="event-detail">Oklahoma LAN Tournament 1</div>
               <div class="event-links">
-                <a href="https://osu.ppy.sh/community/forums/topics/2002210?n=1" target="_blank" class="event-link">Forum</a>
-                <a href="https://docs.google.com/spreadsheets/d/1DxSkb9ihdnZdiYhJf5Kdo5q0gN-eBhP6pqPxNxOEAU0/edit?gid=942337551#gid=942337551" target="_blank" class="event-link">Bracket</a>
-                <a href="https://challonge.com/vxhdwg87" target="_blank" class="event-link">Challonge</a>
+                <a href="https://osu.ppy.sh/community/forums/topics/2002210?n=1" target="_blank" class="event-link" aria-label="OLT1 forum thread">Forum</a>
+                <a href="https://docs.google.com/spreadsheets/d/1DxSkb9ihdnZdiYhJf5Kdo5q0gN-eBhP6pqPxNxOEAU0/edit?gid=942337551#gid=942337551" target="_blank" class="event-link" aria-label="OLT1 bracket spreadsheet">Bracket</a>
+                <a href="https://challonge.com/vxhdwg87" target="_blank" class="event-link" aria-label="OLT1 Challonge bracket">Challonge</a>
               </div>
             </div>
           </div>
@@ -1132,9 +1219,9 @@
               <div class="event-name">OLT2 <span class="event-place">5th</span></div>
               <div class="event-detail">Oklahoma LAN Tournament 2</div>
               <div class="event-links">
-                <a href="https://osu.ppy.sh/community/forums/topics/2095244?n=1" target="_blank" class="event-link">Forum</a>
-                <a href="https://docs.google.com/spreadsheets/d/1SWTMJEMTWOLeoO_M8beFEP5CQeCja8meQZQBvK1CLbY/edit?gid=1578767690#gid=1578767690" target="_blank" class="event-link">Bracket</a>
-                <a href="https://challonge.com/l53i9hi4" target="_blank" class="event-link">Challonge</a>
+                <a href="https://osu.ppy.sh/community/forums/topics/2095244?n=1" target="_blank" class="event-link" aria-label="OLT2 forum thread">Forum</a>
+                <a href="https://docs.google.com/spreadsheets/d/1SWTMJEMTWOLeoO_M8beFEP5CQeCja8meQZQBvK1CLbY/edit?gid=1578767690#gid=1578767690" target="_blank" class="event-link" aria-label="OLT2 bracket spreadsheet">Bracket</a>
+                <a href="https://challonge.com/l53i9hi4" target="_blank" class="event-link" aria-label="OLT2 Challonge bracket">Challonge</a>
               </div>
             </div>
           </div>
@@ -1146,10 +1233,10 @@
   <footer>
     <p>Thanks for checking out my profile &mdash; feel free to reach out for scrims or collabs.</p>
     <div class="footer-links">
-      <a href="https://www.youtube.com/@senbofps" target="_blank">YouTube</a>
-      <a href="https://www.twitch.tv/senbofps" target="_blank">Twitch</a>
-      <a href="https://www.faceit.com/en/players/senbo" target="_blank">FACEIT</a>
-      <a href="https://play.esea.net/users/1683892" target="_blank">ESEA</a>
+      <a href="https://www.youtube.com/@senbofps" target="_blank" aria-label="YouTube">YouTube</a>
+      <a href="https://www.twitch.tv/senbofps" target="_blank" aria-label="Twitch">Twitch</a>
+      <a href="https://www.faceit.com/en/players/senbo" target="_blank" aria-label="FACEIT profile">FACEIT</a>
+      <a href="https://play.esea.net/users/1683892" target="_blank" aria-label="ESEA profile">ESEA</a>
     </div>
   </footer>
 
