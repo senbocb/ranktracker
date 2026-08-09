@@ -532,6 +532,86 @@
       transform: translateY(-1px);
     }
 
+    /* ─── RANK TOPBAR ─── */
+    .rank-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--bg-card2);
+      border-bottom: 1px solid var(--border2);
+    }
+
+    .rank-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .rank-topbar-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* ─── RANK SEARCH ─── */
+    .rank-search {
+      display: flex;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .rank-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      color: var(--text1);
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rank-search input::placeholder { color: var(--text4); }
+
+    .rank-search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(88,166,255,0.08);
+    }
+
+    .rank-search select {
+      padding: 7px 26px 7px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 0 6px 6px 0;
+      color: var(--text1);
+      font-size: 12px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 5l3 3 3-3' fill='none' stroke='%238b949e' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+
+    .rank-search input:focus + select,
+    .rank-search select:focus {
+      border-color: var(--accent);
+    }
+
+    .rank-game.hidden {
+      display: none;
+    }
+
     /* ─── RANKS ─── */
     .rank-game {
       border-bottom: 1px solid var(--border2);
@@ -858,6 +938,11 @@
             <span class="social-link-name">Discord</span>
             <span class="social-link-handle">Ask / Friends Only</span>
           </div>
+          <a class="social-link" href="https://steamcommunity.com/id/Senbofps/" target="_blank" aria-label="Steam profile">
+            <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.732L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 12.001-5.373 12.001-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.755-1.121-1.386-1.384c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.49 1.013 2.445-.397.957-1.49 1.41-2.45 1.023zm8.9-9.427c0-1.663-1.353-3.016-3.016-3.016-1.661 0-3.014 1.353-3.014 3.016 0 1.665 1.353 3.018 3.014 3.018 1.663 0 3.016-1.353 3.016-3.018z"/></svg>
+            <span class="social-link-name">Steam</span>
+            <span class="social-link-handle">Senbofps</span>
+          </a>
         </div>
       </div>
 
@@ -968,13 +1053,24 @@
 
       <!-- RANKS -->
       <div class="card" id="ranks">
-        <div class="content-header">
-          <div class="content-header-icon"></div>
-          Competitive Ranks
+        <div class="rank-topbar">
+          <div class="rank-topbar-left">
+            <div class="content-header-icon"></div>
+            <span class="rank-topbar-title">Competitive Ranks</span>
+          </div>
+          <div class="rank-search">
+            <input type="text" id="rankSearch" placeholder="Search games..." aria-label="Search games">
+            <select id="rankFilter" aria-label="Filter by tag">
+              <option value="">All Tags</option>
+              <option value="fps">FPS</option>
+              <option value="aim-training">Aim Training</option>
+              <option value="rhythm">Rhythm</option>
+            </select>
+          </div>
         </div>
 
         <!-- Counter-Strike -->
-        <div class="rank-game">
+        <div class="rank-game" data-tags="fps competitive">
           <div class="rank-game-header">
             <div class="rank-game-left">
               <div class="rank-game-icon">
@@ -985,35 +1081,35 @@
                 <div class="rank-game-meta">Premier &bull; Faceit &bull; ESEA</div>
               </div>
             </div>
-            <div class="rank-game-badge" style="background:rgba(163,163,163,0.1);color:#a3a3a3;border:1px solid rgba(163,163,163,0.2);">Top ~45%</div>
+            <div class="rank-game-badge" style="background:rgba(229,68,109,0.1);color:#e5446d;border:1px solid rgba(229,68,109,0.2);">Pink Tier</div>
           </div>
           <div class="rank-list">
             <div class="rank-row">
               <span class="rank-left">Faceit</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(163,163,163,0.1);color:#a3a3a3;border:1px solid rgba(163,163,163,0.2);">Level 4</span>
-                <span class="rank-peak" style="background:rgba(163,163,163,0.06);color:#a3a3a3;border:1px solid rgba(163,163,163,0.12);">909 ELO</span>
+                <span class="rank-current" style="background:rgba(212,160,23,0.12);color:#d4a017;border:1px solid rgba(212,160,23,0.25);">Level 4</span>
+                <span class="rank-peak" style="background:rgba(212,160,23,0.06);color:#d4a017;border:1px solid rgba(212,160,23,0.12);">909 ELO</span>
               </div>
             </div>
             <div class="rank-row">
               <span class="rank-left">Premier Season 5</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(163,163,163,0.1);color:#a3a3a3;border:1px solid rgba(163,163,163,0.2);">~22,000 – 26,000</span>
-                <span class="rank-peak" style="background:rgba(163,163,163,0.06);color:#a3a3a3;border:1px solid rgba(163,163,163,0.12);">~22,000 – 26,000</span>
+                <span class="rank-current" style="background:rgba(229,68,109,0.12);color:#e5446d;border:1px solid rgba(229,68,109,0.25);">21,614</span>
+                <span class="rank-peak" style="background:rgba(229,68,109,0.06);color:#e5446d;border:1px solid rgba(229,68,109,0.15);">21,717</span>
               </div>
             </div>
             <div class="rank-row">
               <span class="rank-left">Premier Season 4</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(163,163,163,0.1);color:#a3a3a3;border:1px solid rgba(163,163,163,0.2);">19,920</span>
-                <span class="rank-peak" style="background:rgba(163,163,163,0.06);color:#a3a3a3;border:1px solid rgba(163,163,163,0.12);">19,920</span>
+                <span class="rank-current" style="background:rgba(139,92,246,0.12);color:#8b5cf6;border:1px solid rgba(139,92,246,0.25);">19,920</span>
+                <span class="rank-peak" style="background:rgba(139,92,246,0.06);color:#8b5cf6;border:1px solid rgba(139,92,246,0.15);">19,920</span>
               </div>
             </div>
             <div class="rank-row">
               <span class="rank-left">CS:GO ESEA</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(163,163,163,0.1);color:#a3a3a3;border:1px solid rgba(163,163,163,0.2);">B+</span>
-                <span class="rank-peak" style="background:rgba(163,163,163,0.06);color:#a3a3a3;border:1px solid rgba(163,163,163,0.12);">B+</span>
+                <span class="rank-current" style="background:rgba(63,185,80,0.12);color:#3fb950;border:1px solid rgba(63,185,80,0.25);">B+</span>
+                <span class="rank-peak" style="background:rgba(63,185,80,0.06);color:#3fb950;border:1px solid rgba(63,185,80,0.15);">B+</span>
               </div>
             </div>
           </div>
@@ -1024,7 +1120,7 @@
         </div>
 
         <!-- Overwatch 2 -->
-        <div class="rank-game">
+        <div class="rank-game" data-tags="fps hero-shooter competitive">
           <div class="rank-game-header">
             <div class="rank-game-left">
               <div class="rank-game-icon">
@@ -1035,20 +1131,20 @@
                 <div class="rank-game-meta">Damage &bull; Tank</div>
               </div>
             </div>
-            <div class="rank-game-badge" style="background:rgba(249,115,22,0.1);color:#f97316;border:1px solid rgba(249,115,22,0.2);">Top 5%</div>
+            <div class="rank-game-badge" style="background:rgba(0,180,216,0.1);color:#00b4d8;border:1px solid rgba(0,180,216,0.2);">Top 5%</div>
           </div>
           <div class="rank-list">
             <div class="rank-row">
               <span class="rank-left">Damage</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);">Platinum 5</span>
-                <span class="rank-peak" style="background:rgba(245,158,11,0.06);color:#f59e0b;border:1px solid rgba(245,158,11,0.15);">Master 5</span>
+                <span class="rank-current" style="background:rgba(0,180,216,0.12);color:#00b4d8;border:1px solid rgba(0,180,216,0.25);">Platinum 5</span>
+                <span class="rank-peak" style="background:rgba(139,92,246,0.06);color:#8b5cf6;border:1px solid rgba(139,92,246,0.15);">Master 5</span>
               </div>
             </div>
             <div class="rank-row">
               <span class="rank-left">Tank</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(59,130,246,0.12);color:#3b82f6;border:1px solid rgba(59,130,246,0.25);">Platinum 5</span>
+                <span class="rank-current" style="background:rgba(0,180,216,0.12);color:#00b4d8;border:1px solid rgba(0,180,216,0.25);">Platinum 5</span>
                 <span class="rank-peak" style="background:rgba(59,130,246,0.06);color:#3b82f6;border:1px solid rgba(59,130,246,0.15);">Diamond 5</span>
               </div>
             </div>
@@ -1056,7 +1152,7 @@
         </div>
 
         <!-- osu! -->
-        <div class="rank-game">
+        <div class="rank-game" data-tags="rhythm">
           <div class="rank-game-header">
             <div class="rank-game-left">
               <div class="rank-game-icon">
@@ -1067,35 +1163,35 @@
                 <div class="rank-game-meta">Rhythm &bull; Main: Catch The Beat</div>
               </div>
             </div>
-            <div class="rank-game-badge" style="background:rgba(255,68,68,0.1);color:#ff4444;border:1px solid rgba(255,68,68,0.2);">Top 0.07%</div>
+            <div class="rank-game-badge" style="background:rgba(255,70,85,0.1);color:#ff4655;border:1px solid rgba(255,70,85,0.2);">Top 0.07%</div>
           </div>
           <div class="rank-list">
             <div class="rank-row">
               <span class="rank-left">Standard</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(255,68,68,0.12);color:#ff4444;border:1px solid rgba(255,68,68,0.25);">#7,358</span>
-                <span class="rank-peak" style="background:rgba(255,68,68,0.06);color:#ff4444;border:1px solid rgba(255,68,68,0.15);">#4,037</span>
+                <span class="rank-current" style="background:rgba(255,70,85,0.12);color:#ff4655;border:1px solid rgba(255,70,85,0.25);">#7,358</span>
+                <span class="rank-peak" style="background:rgba(255,70,85,0.06);color:#ff4655;border:1px solid rgba(255,70,85,0.15);">#4,037</span>
               </div>
             </div>
             <div class="rank-row">
               <span class="rank-left">Catch The Beat</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(255,68,68,0.12);color:#ff4444;border:1px solid rgba(255,68,68,0.25);">#10,902</span>
-                <span class="rank-peak" style="background:rgba(255,68,68,0.06);color:#ff4444;border:1px solid rgba(255,68,68,0.15);">#9,683</span>
+                <span class="rank-current" style="background:rgba(255,107,53,0.12);color:#ff6b35;border:1px solid rgba(255,107,53,0.25);">#10,902</span>
+                <span class="rank-peak" style="background:rgba(255,107,53,0.06);color:#ff6b35;border:1px solid rgba(255,107,53,0.15);">#9,683</span>
               </div>
             </div>
             <div class="rank-row">
               <span class="rank-left">Taiko</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(255,68,68,0.12);color:#ff4444;border:1px solid rgba(255,68,68,0.25);">#27,098</span>
-                <span class="rank-peak" style="background:rgba(255,68,68,0.06);color:#ff4444;border:1px solid rgba(255,68,68,0.15);">#22,457</span>
+                <span class="rank-current" style="background:rgba(255,165,0,0.12);color:#ffa500;border:1px solid rgba(255,165,0,0.25);">#27,098</span>
+                <span class="rank-peak" style="background:rgba(255,165,0,0.06);color:#ffa500;border:1px solid rgba(255,165,0,0.15);">#22,457</span>
               </div>
             </div>
             <div class="rank-row">
               <span class="rank-left">Mania</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(255,68,68,0.12);color:#ff4444;border:1px solid rgba(255,68,68,0.25);">#71,949</span>
-                <span class="rank-peak" style="background:rgba(255,68,68,0.06);color:#ff4444;border:1px solid rgba(255,68,68,0.15);">#147,657</span>
+                <span class="rank-current" style="background:rgba(255,200,50,0.12);color:#ffc832;border:1px solid rgba(255,200,50,0.25);">#71,949</span>
+                <span class="rank-peak" style="background:rgba(255,200,50,0.06);color:#ffc832;border:1px solid rgba(255,200,50,0.15);">#147,657</span>
               </div>
             </div>
           </div>
@@ -1108,7 +1204,7 @@
         </div>
 
         <!-- Valorant -->
-        <div class="rank-game">
+        <div class="rank-game" data-tags="fps tactical-shooter competitive">
           <div class="rank-game-header">
             <div class="rank-game-left">
               <div class="rank-game-icon">
@@ -1119,14 +1215,14 @@
                 <div class="rank-game-meta">Competitive</div>
               </div>
             </div>
-            <div class="rank-game-badge" style="background:rgba(148,163,184,0.1);color:#94a3b8;border:1px solid rgba(148,163,184,0.2);">Top ~45%</div>
+            <div class="rank-game-badge" style="background:rgba(158,158,158,0.1);color:#9e9e9e;border:1px solid rgba(158,158,158,0.2);">Iron – Silver</div>
           </div>
           <div class="rank-list">
             <div class="rank-row">
               <span class="rank-left">Competitive</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(148,163,184,0.1);color:#94a3b8;border:1px solid rgba(148,163,184,0.2);">Silver 1</span>
-                <span class="rank-peak" style="background:rgba(148,163,184,0.06);color:#94a3b8;border:1px solid rgba(148,163,184,0.12);">Silver 1</span>
+                <span class="rank-current" style="background:rgba(158,158,158,0.12);color:#9e9e9e;border:1px solid rgba(158,158,158,0.25);">Silver 1</span>
+                <span class="rank-peak" style="background:rgba(158,158,158,0.06);color:#9e9e9e;border:1px solid rgba(158,158,158,0.15);">Silver 1</span>
               </div>
             </div>
           </div>
@@ -1136,7 +1232,7 @@
         </div>
 
         <!-- KovaaK's -->
-        <div class="rank-game">
+        <div class="rank-game" data-tags="aim-training">
           <div class="rank-game-header">
             <div class="rank-game-left">
               <div class="rank-game-icon">
@@ -1161,7 +1257,7 @@
         </div>
 
         <!-- Aimlab -->
-        <div class="rank-game" style="border-bottom:none;">
+        <div class="rank-game" data-tags="aim-training" style="border-bottom:none;">
           <div class="rank-game-header">
             <div class="rank-game-left">
               <div class="rank-game-icon">
@@ -1172,14 +1268,14 @@
                 <div class="rank-game-meta">Benchmarks</div>
               </div>
             </div>
-            <div class="rank-game-badge" style="background:rgba(6,182,212,0.1);color:#06b6d4;border:1px solid rgba(6,182,212,0.2);">Season 1</div>
+            <div class="rank-game-badge" style="background:rgba(80,200,120,0.1);color:#50c878;border:1px solid rgba(80,200,120,0.2);">Season 1</div>
           </div>
           <div class="rank-list">
             <div class="rank-row">
               <span class="rank-left">Benchmarks</span>
               <div class="rank-right">
-                <span class="rank-current" style="background:rgba(6,182,212,0.12);color:#06b6d4;border:1px solid rgba(6,182,212,0.25);">Peridot 4</span>
-                <span class="rank-peak" style="background:rgba(6,182,212,0.06);color:var(--text4);border:1px solid rgba(6,182,212,0.1);">Peridot 4</span>
+                <span class="rank-current" style="background:rgba(80,200,120,0.12);color:#50c878;border:1px solid rgba(80,200,120,0.25);">Peridot 4</span>
+                <span class="rank-peak" style="background:rgba(80,200,120,0.06);color:#50c878;border:1px solid rgba(80,200,120,0.15);">Peridot 4</span>
               </div>
             </div>
           </div>
@@ -1239,6 +1335,29 @@
       <a href="https://play.esea.net/users/1683892" target="_blank" aria-label="ESEA profile">ESEA</a>
     </div>
   </footer>
+
+  <script>
+    const searchInput = document.getElementById('rankSearch');
+    const tagFilter = document.getElementById('rankFilter');
+    const rankGames = document.querySelectorAll('.rank-game');
+
+    function filterGames() {
+      const q = searchInput.value.toLowerCase();
+      const tag = tagFilter.value;
+      rankGames.forEach(game => {
+        const name = game.querySelector('.rank-game-name')?.textContent.toLowerCase() || '';
+        const meta = game.querySelector('.rank-game-meta')?.textContent.toLowerCase() || '';
+        const badge = game.querySelector('.rank-game-badge')?.textContent.toLowerCase() || '';
+        const tags = game.dataset.tags || '';
+        const textMatch = name.includes(q) || meta.includes(q) || badge.includes(q);
+        const tagMatch = !tag || tags.includes(tag);
+        game.classList.toggle('hidden', !(textMatch && tagMatch));
+      });
+    }
+
+    searchInput.addEventListener('input', filterGames);
+    tagFilter.addEventListener('change', filterGames);
+  </script>
 
 </body>
 </html>
